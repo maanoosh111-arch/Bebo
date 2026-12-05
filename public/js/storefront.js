@@ -202,14 +202,19 @@
 
     // Hero custom image if configured
     const safeHero = safeHttpUrl(s.heroImageUrl);
-    if (safeHero && !el.heroBackdropLayer.querySelector('img.hero-custom-img')) {
-      const img = document.createElement('img');
-      img.className = 'hero-custom-img';
-      img.src = safeHero;
-      img.alt = 'سوبرماركت بيبو';
-      img.referrerPolicy = 'no-referrer';
-      el.heroBackdropLayer.innerHTML = '';
-      el.heroBackdropLayer.appendChild(img);
+    if (safeHero) {
+      const existingHeroImg = el.heroBackdropLayer.querySelector('img.hero-custom-img');
+      if (existingHeroImg) {
+        if (existingHeroImg.src !== safeHero) existingHeroImg.src = safeHero;
+      } else {
+        const img = document.createElement('img');
+        img.className = 'hero-custom-img';
+        img.src = safeHero;
+        img.alt = 'بيبو ماركت';
+        img.referrerPolicy = 'no-referrer';
+        el.heroBackdropLayer.innerHTML = '';
+        el.heroBackdropLayer.appendChild(img);
+      }
     }
 
     // Footer live updates
@@ -455,7 +460,7 @@
             <div class="product-body">
               <div class="product-cat-text">${escapeHtml(product.category)}</div>
               <h3 class="product-title">${escapeHtml(product.name)}</h3>
-              <p class="product-desc">${escapeHtml(product.description || 'منتج طازج بجودة مضمونة من سوبرماركت بيبو')}</p>
+              <p class="product-desc">${escapeHtml(product.description || 'منتج طازج بجودة مضمونة من بيبو ماركت')}</p>
               <div class="product-price-row">
                 <span class="product-price-val tabular-nums">${formatPrice(product.price)}</span>
                 <span class="product-price-currency">ج.م</span>
@@ -656,7 +661,7 @@
         <div>
           <div class="product-cat-text">${escapeHtml(p.category)}</div>
           <h3 style="margin:0 0 8px;font-size:1.3rem;font-weight:900">${escapeHtml(p.name)}</h3>
-          <p style="margin:0 0 14px;color:#4b5563;font-size:0.95rem">${escapeHtml(p.description || 'منتج طازج بجودة مضمونة من سوبرماركت بيبو')}</p>
+          <p style="margin:0 0 14px;color:#4b5563;font-size:0.95rem">${escapeHtml(p.description || 'منتج طازج بجودة مضمونة من بيبو ماركت')}</p>
 
           <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px">
             <span style="font-size:0.9rem;color:#6b7280">سعر الوحدة:</span>
@@ -1008,7 +1013,7 @@
       el.drawerBody.innerHTML = `
         <div style="text-align:center;padding:12px 0">
           <div style="width:58px;height:58px;border-radius:50%;background:#dcfce7;color:#166534;display:inline-flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;margin-bottom:10px">✓</div>
-          <h3 style="margin:0 0 6px;font-size:1.25rem;font-weight:900">شكراً لتسوقك من سوبرماركت بيبو!</h3>
+          <h3 style="margin:0 0 6px;font-size:1.25rem;font-weight:900">شكراً لتسوقك من بيبو ماركت!</h3>
           <p style="margin:0 0 12px;color:#4b5563">رقم طلبك هو:</p>
           <div class="tabular-nums" style="display:inline-block;padding:8px 20px;border-radius:12px;background:#f5f6f7;border:1px solid #d1d5db;font-size:1.35rem;font-weight:900;color:var(--accent-green);margin-bottom:16px">
             ${escapeHtml(order?.orderCode || '')}

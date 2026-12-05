@@ -1063,7 +1063,7 @@
 
     el.printableReceiptContainer.innerHTML = `
       <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px">
-        <div style="font-size:15px;font-weight:900">سوبرماركت بيبو — Bebo Market</div>
+        <div style="font-size:15px;font-weight:900">بيبو ماركت — Bebo Market</div>
         <div style="font-size:11px">كل إحتياجك في مكان واحد</div>
         <div style="font-size:12px;font-weight:800;margin-top:4px">فاتورة رقم: ${escapeHtml(order.orderCode)}</div>
         <div style="font-size:10px">${formatDateTime(order.createdAt)}</div>
@@ -1092,7 +1092,7 @@
       </div>
       <div style="text-align:center;font-size:10px">
         <div>خدمة العملاء والشكاوى: ${escapeHtml(supportPhone)}</div>
-        <div style="margin-top:2px">شكراً لتسوقكم من سوبرماركت بيبو</div>
+        <div style="margin-top:2px">شكراً لتسوقكم من بيبو ماركت</div>
       </div>`;
 
     window.print();
