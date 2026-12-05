@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سوبرماركت بيبو - Bebo Market | كل إحتياجك في مكان واحد</title>
+    <meta
+      name="description"
+      content="متجر سوبرماركت بيبو الإلكتروني — كل احتياجك في مكان واحد مع توصيل سريع وتتبع فوري للطلبات."
+    />
+    <meta property="og:title" content="سوبرماركت بيبو - Bebo Market" />
+    <meta
+      property="og:description"
+      content="متجر سوبرماركت بيبو الإلكتروني — كل احتياجك في مكان واحد مع توصيل سريع وتتبع فوري للطلبات."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Closed Store Alert Banner -->
+    <div id="closed-alert-banner" class="closed-alert-banner" role="alert"></div>
+
+    <!-- Sticky Header + Green Nav -->
+    <div class="site-header-wrap">
+      <header class="top-header">
+        <div class="container top-header-inner">
+          <button id="brand-reset-btn" class="brand-btn" type="button" aria-label="العودة للرئيسية">
+            <img
+              id="header-brand-logo"
+              class="brand-logo-img"
+              src="https://res.cloudinary.com/h74mxqsb/image/upload/e_trim/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+              data-fallback-logo="https://res.cloudinary.com/h74mxqsb/image/upload/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+              alt="سوبرماركت بيبو"
+              referrerpolicy="no-referrer"
+            />
+            <span id="header-brand-fallback" class="brand-fallback-badge">سوبرماركت بيبو</span>
+          </button>
+
+          <div class="search-wrap" role="search">
+            <input
+              id="catalog-search-input"
+              class="search-input"
+              type="search"
+              placeholder="ابحث عن منتج .."
+              aria-label="ابحث عن منتج"
+              autocomplete="off"
+            />
+            <button id="search-clear-btn" class="search-clear-btn" type="button" aria-label="مسح البحث">×</button>
+            <button id="search-submit-btn" class="search-icon-btn" type="button" aria-label="بحث">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="header-actions">
+            <button id="my-orders-btn" class="my-orders-btn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                <path d="M9 12h6"></path>
+                <path d="M9 16h6"></path>
+              </svg>
+              <span>طلباتي</span>
+            </button>
+
+            <button id="open-cart-btn" class="cart-trigger-btn" type="button" aria-label="فتح سلة المشتريات">
+              <div class="cart-icon-box">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span id="header-cart-badge" class="cart-count-badge tabular-nums">0</span>
+              </div>
+              <div class="cart-meta-text">
+                <span class="cart-label">السلة</span>
+                <span id="header-cart-total" class="cart-total-mini tabular-nums">0.00 ج.م</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Green Navigation Bar -->
+      <nav class="green-nav-bar" aria-label="التنقل الرئيسي">
+        <div class="container">
+          <div class="green-nav-list">
+            <button class="green-nav-link" type="button" data-nav-action="categories">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+              <span>أقسام المنتجات ▾</span>
+            </button>
+            <button class="green-nav-link" type="button" data-nav-action="all-products">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+              <span>عروض وخصومات</span>
+            </button>
+            <button class="green-nav-link" type="button" data-nav-action="services">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>خدماتنا ▾</span>
+            </button>
+            <button class="green-nav-link" type="button" data-nav-action="about">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+              </svg>
+              <span>من نحن</span>
+            </button>
+            <button class="green-nav-link" type="button" data-nav-action="contact">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"></path>
+              </svg>
+              <span>تواصل معنا</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" aria-label="الواجهة الرئيسية">
+      <div class="hero-backdrop-layer" id="hero-backdrop-layer">
+        <!-- Studio-lit supermarket shelves SVG backdrop matching reference composition -->
+        <svg class="hero-shelves-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="aisleBg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0a1612" />
+              <stop offset="28%" stop-color="#1e2d1e" />
+              <stop offset="50%" stop-color="#2c3018" />
+              <stop offset="72%" stop-color="#1d2c28" />
+              <stop offset="100%" stop-color="#091119" />
+            </linearGradient>
+            <linearGradient id="shelfGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#22c55e" stop-opacity="0.25" />
+              <stop offset="30%" stop-color="#ef4444" stop-opacity="0.45" />
+              <stop offset="52%" stop-color="#facc15" stop-opacity="0.55" />
+              <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#f97316" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="420" fill="url(#aisleBg)" />
+          <!-- Top aisle ceiling lights -->
+          <rect x="80" y="18" width="220" height="10" rx="5" fill="#fffbeb" opacity="0.85" />
+          <rect x="460" y="18" width="220" height="10" rx="5" fill="#fffbeb" opacity="0.9" />
+          <rect x="780" y="18" width="220" height="10" rx="5" fill="#fffbeb" opacity="0.9" />
+          <rect x="1140" y="18" width="220" height="10" rx="5" fill="#fffbeb" opacity="0.85" />
+          <!-- Warm illuminated shelves rows -->
+          <g opacity="0.72">
+            <rect x="0" y="60" width="1440" height="58" fill="url(#shelfGlow)" opacity="0.35" />
+            <rect x="0" y="118" width="1440" height="5" fill="#4b5563" />
+            <rect x="0" y="132" width="1440" height="62" fill="url(#shelfGlow)" opacity="0.42" />
+            <rect x="0" y="194" width="1440" height="5" fill="#4b5563" />
+            <rect x="0" y="210" width="1440" height="64" fill="url(#shelfGlow)" opacity="0.38" />
+            <rect x="0" y="274" width="1440" height="5" fill="#4b5563" />
+            <rect x="0" y="290" width="1440" height="68" fill="url(#shelfGlow)" opacity="0.32" />
+            <rect x="0" y="358" width="1440" height="6" fill="#374151" />
+          </g>
+          <!-- Stylized colorful shelf silhouettes -->
+          <g opacity="0.68">
+            <rect x="40" y="72" width="28" height="44" rx="3" fill="#ef4444" />
+            <rect x="74" y="76" width="24" height="40" rx="3" fill="#f59e0b" />
+            <rect x="104" y="70" width="32" height="46" rx="3" fill="#10b981" />
+            <rect x="142" y="75" width="26" height="41" rx="3" fill="#3b82f6" />
+            <rect x="210" y="74" width="30" height="42" rx="3" fill="#dc2626" />
+            <rect x="246" y="70" width="28" height="46" rx="3" fill="#eab308" />
+            <rect x="310" y="73" width="34" height="43" rx="3" fill="#f97316" />
+            <rect x="350" y="76" width="28" height="40" rx="3" fill="#22c55e" />
+            <rect x="430" y="72" width="32" height="44" rx="3" fill="#facc15" />
+            <rect x="468" y="76" width="28" height="40" rx="3" fill="#ef4444" />
+            <rect x="502" y="70" width="34" height="46" rx="3" fill="#fde047" />
+            <rect x="570" y="74" width="30" height="42" rx="3" fill="#fb923c" />
+            <rect x="650" y="72" width="34" height="44" rx="3" fill="#facc15" />
+            <rect x="720" y="74" width="30" height="42" rx="3" fill="#ef4444" />
+            <rect x="780" y="70" width="36" height="46" rx="3" fill="#22c55e" />
+            <rect x="850" y="75" width="28" height="41" rx="3" fill="#38bdf8" />
+            <rect x="920" y="72" width="32" height="44" rx="3" fill="#f59e0b" />
+            <rect x="990" y="74" width="30" height="42" rx="3" fill="#ef4444" />
+            <rect x="1060" y="70" width="34" height="46" rx="3" fill="#06b6d4" />
+            <rect x="1140" y="74" width="28" height="42" rx="3" fill="#3b82f6" />
+            <rect x="1210" y="72" width="32" height="44" rx="3" fill="#f97316" />
+            <rect x="1290" y="74" width="30" height="42" rx="3" fill="#22c55e" />
+            <rect x="1350" y="70" width="34" height="46" rx="3" fill="#ef4444" />
+
+            <rect x="55" y="144" width="32" height="48" rx="4" fill="#facc15" />
+            <rect x="95" y="148" width="26" height="44" rx="4" fill="#dc2626" />
+            <rect x="160" y="144" width="30" height="48" rx="4" fill="#22c55e" />
+            <rect x="230" y="146" width="34" height="46" rx="4" fill="#fb923c" />
+            <rect x="300" y="142" width="30" height="50" rx="4" fill="#ef4444" />
+            <rect x="390" y="146" width="34" height="46" rx="4" fill="#fde047" />
+            <rect x="480" y="144" width="32" height="48" rx="4" fill="#f59e0b" />
+            <rect x="580" y="146" width="36" height="46" rx="4" fill="#eab308" />
+            <rect x="690" y="144" width="34" height="48" rx="4" fill="#f97316" />
+            <rect x="790" y="146" width="30" height="46" rx="4" fill="#22c55e" />
+            <rect x="880" y="144" width="32" height="48" rx="4" fill="#0ea5e9" />
+            <rect x="980" y="146" width="34" height="46" rx="4" fill="#3b82f6" />
+            <rect x="1080" y="144" width="30" height="48" rx="4" fill="#ef4444" />
+            <rect x="1180" y="146" width="32" height="46" rx="4" fill="#f59e0b" />
+            <rect x="1280" y="144" width="34" height="48" rx="4" fill="#10b981" />
+
+            <rect x="70" y="222" width="34" height="50" rx="4" fill="#16a34a" />
+            <rect x="150" y="224" width="30" height="48" rx="4" fill="#ef4444" />
+            <rect x="260" y="220" width="36" height="52" rx="4" fill="#f59e0b" />
+            <rect x="370" y="224" width="32" height="48" rx="4" fill="#facc15" />
+            <rect x="490" y="222" width="34" height="50" rx="4" fill="#dc2626" />
+            <rect x="610" y="224" width="30" height="48" rx="4" fill="#eab308" />
+            <rect x="730" y="220" width="36" height="52" rx="4" fill="#22c55e" />
+            <rect x="850" y="224" width="32" height="48" rx="4" fill="#38bdf8" />
+            <rect x="970" y="222" width="34" height="50" rx="4" fill="#f97316" />
+            <rect x="1090" y="224" width="30" height="48" rx="4" fill="#ef4444" />
+            <rect x="1210" y="220" width="36" height="52" rx="4" fill="#3b82f6" />
+            <rect x="1320" y="224" width="32" height="48" rx="4" fill="#22c55e" />
+          </g>
+        </svg>
+      </div>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-content">
+        <div class="hero-center-mark">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/e_trim/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+            alt="شعار بيبو"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+
+        <h1 class="hero-title">سوبرماركت بيبو</h1>
+        <p class="hero-subtitle">كل إحتياجك في مكان واحد</p>
+
+        <button id="hero-shop-now-btn" class="hero-cta-btn" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12L8.1 12h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 14.37 5.48 16 7 16h12v-2H7.42c-.14 0-.25-.11-.26-.24z"></path>
+          </svg>
+          <span>تسوق الآن</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Store Closed Panel (Shown instead of catalog when store is closed) -->
+    <main>
+      <section id="store-closed-section" class="container" style="display: none">
+        <div class="store-closed-panel">
+          <h2>المتجر مغلق حالياً</h2>
+          <p>نعتذر عن عدم استقبال طلبات جديدة في الوقت الحالي.</p>
+          <div class="store-closed-hours">
+            <span>ميعاد الفتح: <strong id="closed-open-time">--:--</strong></span>
+            <span>ميعاد الإغلاق: <strong id="closed-close-time">--:--</strong></span>
+          </div>
+          <p id="closed-admin-note" class="store-closed-note"></p>
+        </div>
+      </section>
+
+      <!-- Sticky Category Pills Bar -->
+      <div id="category-pills-bar" class="category-pills-bar">
+        <div class="container category-pills-inner">
+          <div id="category-pills-scroll" class="category-pills-scroll" role="tablist" aria-label="أقسام المتجر"></div>
+          <button id="refresh-catalog-btn" class="refresh-catalog-btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>تحديث الكتالوج</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Catalog Container -->
+      <section id="catalog-main-section" class="catalog-section">
+        <div class="container">
+          <div id="catalog-header-row" class="section-header-row" style="display: none">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <img id="active-cat-logo-preview" src="" alt="" style="width: 44px; height: 44px; object-fit: contain; display: none" referrerpolicy="no-referrer" />
+              <div>
+                <h2 id="catalog-section-title" class="section-title">الأقسام</h2>
+                <span id="catalog-section-count" style="font-size: 0.84rem; color: #6b7280; font-weight: 600"></span>
+              </div>
+            </div>
+            <button id="back-to-categories-btn" class="back-to-cats-btn" type="button" style="display: none">
+              <span>← العودة لجميع الأقسام</span>
+            </button>
+          </div>
+
+          <div id="catalog-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Dark Tinted Background — No /chef link) -->
+    <footer id="site-footer" class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <img
+              class="footer-logo"
+              src="https://res.cloudinary.com/h74mxqsb/image/upload/e_trim/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+              alt="سوبرماركت بيبو"
+              referrerpolicy="no-referrer"
+            />
+            <p style="margin: 0 0 10px; color: #d1d5db; font-size: 0.92rem">
+              سوبرماركت بيبو — كل إحتياجك في مكان واحد بأعلى جودة وأفضل سعر مع توصيل سريع لباب المنزل.
+            </p>
+            <div class="footer-tags">
+              <span class="footer-tag">فودافون كاش</span>
+              <span class="footer-tag">إنستا باي</span>
+              <span class="footer-tag">أورانج كاش</span>
+              <span class="footer-tag">اتصالات كاش</span>
+              <span class="footer-tag">الدفع عند الاستلام</span>
+              <span class="footer-tag" id="footer-delivery-tag">التوصيل: 20 ج.م</span>
+            </div>
+          </div>
+
+          <div class="footer-card" id="footer-services-card">
+            <h3 style="margin: 0 0 8px; font-size: 1.02rem; color: #ffffff">خدماتنا والتوصيل</h3>
+            <p id="footer-hours-text" style="margin: 0 0 8px; font-size: 0.88rem; color: #d1d5db">
+              مواعيد العمل يومياً: 09:00 صباحاً - 11:30 مساءً
+            </p>
+            <p id="footer-store-note" style="margin: 0; font-size: 0.86rem; color: #fde047; font-weight: 700">
+              توصيل سريع لجميع الطلبات
+            </p>
+          </div>
+
+          <div class="footer-card" id="footer-contact-card">
+            <h3 style="margin: 0 0 8px; font-size: 1.02rem; color: #ffffff">خدمة العملاء والشكاوى</h3>
+            <p id="footer-support-phone" class="tabular-nums" style="margin: 0 0 12px; font-size: 1.15rem; font-weight: 900; color: #fde047; direction: ltr; text-align: right">
+              0 12 74211223
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button id="footer-copy-phone-btn" class="btn btn-outline-neutral btn-sm" type="button">نسخ الرقم</button>
+              <a
+                id="footer-whatsapp-link"
+                class="btn btn-primary-green btn-sm"
+                href="https://wa.me/201274211223"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="text-decoration: none"
+              >
+                تواصل واتساب
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © <span id="footer-year">2026</span> سوبرماركت بيبو — جميع الحقوق محفوظة.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="pdp-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pdp-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="pdp-title" class="modal-title">تفاصيل المنتج</h2>
+          <button id="pdp-close-btn" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div id="pdp-body"></div>
+      </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div id="orders-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="orders-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="orders-modal-title" class="modal-title">متابعة طلباتي</h2>
+          <button id="orders-close-btn" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div id="orders-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Slide-Over Cart & Checkout Drawer -->
+    <div id="cart-drawer" class="drawer-overlay" role="dialog" aria-modal="true" aria-label="سلة المشتريات">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h2 id="drawer-title" class="modal-title">سلة المشتريات</h2>
+          <button id="drawer-close-btn" class="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+        <div id="drawer-footer" class="drawer-footer"></div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/storefront.js"></script>
+  </body>
+</html>

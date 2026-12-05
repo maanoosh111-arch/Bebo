@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة إدارة سوبرماركت بيبو - Bebo Market Admin</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="chef-shell">
+    <!-- Login / First-Run Setup View -->
+    <div id="chef-auth-view" class="chef-login-wrap" style="display: none">
+      <div class="chef-login-card">
+        <img
+          src="https://res.cloudinary.com/h74mxqsb/image/upload/e_trim/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+          alt="سوبرماركت بيبو"
+          style="height: 64px; width: auto; margin: 0 auto 12px; object-fit: contain"
+          referrerpolicy="no-referrer"
+        />
+        <h1 id="auth-card-title" style="margin: 0 0 6px; font-size: 1.3rem; font-weight: 900">بوابة إدارة المتجر</h1>
+        <p id="auth-card-subtitle" style="margin: 0 0 18px; font-size: 0.88rem; color: #6b7280">
+          أدخل رمز الدخول للوصول إلى الطلبات والإعدادات
+        </p>
+
+        <form id="chef-auth-form">
+          <div class="form-group" style="text-align: right">
+            <label class="form-label" for="chef-pin-input" id="chef-pin-label">رمز الدخول (PIN)</label>
+            <div style="position: relative; display: flex; align-items: center">
+              <input
+                id="chef-pin-input"
+                class="form-control"
+                type="password"
+                autocomplete="current-password"
+                placeholder="أدخل رمز الدخول"
+                style="padding-left: 72px"
+                required
+              />
+              <button
+                id="toggle-pin-vis-btn"
+                type="button"
+                class="btn btn-outline-neutral btn-sm"
+                style="position: absolute; left: 6px; padding: 4px 10px"
+              >
+                إظهار
+              </button>
+            </div>
+          </div>
+
+          <div id="chef-auth-error" style="color: #dc2626; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; display: none"></div>
+
+          <button id="chef-auth-submit-btn" class="btn btn-primary-green" type="submit" style="width: 100%; margin-bottom: 10px">
+            دخول للوحة التحكم
+          </button>
+          <a href="/" class="btn btn-outline-neutral" style="width: 100%; text-decoration: none">العودة للمتجر</a>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Dashboard View -->
+    <div id="chef-dashboard-view" style="display: none">
+      <header class="chef-topbar">
+        <div class="container chef-topbar-inner">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <img
+              src="https://res.cloudinary.com/h74mxqsb/image/upload/e_trim/v1796482262/9fbb9976-3657-4018-b574-36079a191f36-Photoroom_f1kubp.png"
+              alt="سوبرماركت بيبو"
+              style="height: 50px; width: auto; object-fit: contain"
+              referrerpolicy="no-referrer"
+            />
+            <div>
+              <strong style="font-size: 1.05rem">لوحة إدارة سوبرماركت بيبو</strong>
+              <div id="chef-store-status-mini" style="font-size: 0.78rem; color: #6b7280; font-weight: 700"></div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <button id="sound-toggle-btn" class="btn btn-outline-neutral btn-sm" type="button">🔔 التنبيه الصوتي: مفعل</button>
+            <a href="/" class="btn btn-outline-green btn-sm" style="text-decoration: none">العودة للمتجر</a>
+            <button id="chef-logout-btn" class="btn btn-danger btn-sm" type="button">تسجيل الخروج</button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="chef-tabs-bar" aria-label="أقسام الإدارة">
+        <div class="container">
+          <div class="chef-tabs-list">
+            <button class="chef-tab-btn active" type="button" data-chef-tab="active">
+              الطلبات النشطة (<span id="tab-badge-active" class="tabular-nums">0</span>)
+            </button>
+            <button class="chef-tab-btn" type="button" data-chef-tab="archive">
+              الأرشيف (<span id="tab-badge-archive" class="tabular-nums">0</span>)
+            </button>
+            <button class="chef-tab-btn" type="button" data-chef-tab="analytics">المبيعات والأرباح</button>
+            <button class="chef-tab-btn" type="button" data-chef-tab="settings">إعدادات المتجر والكتالوج</button>
+          </div>
+        </div>
+      </nav>
+
+      <main class="container chef-content">
+        <div id="chef-tab-panel"></div>
+      </main>
+    </div>
+
+    <!-- Reject Order Modal -->
+    <div id="reject-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+      <div class="modal-card narrow">
+        <div class="modal-header">
+          <h2 id="reject-modal-title" class="modal-title">تأكيد رفض الطلب</h2>
+          <button id="reject-close-btn" class="modal-close-btn" type="button">×</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reject-reason-input">سبب الرفض (يظهر للعميل مباشرة) *</label>
+          <textarea id="reject-reason-input" class="form-control" rows="3" placeholder="مثال: إيصال التحويل غير واضح أو المبلغ غير مكتمل"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end">
+          <button id="reject-cancel-btn" class="btn btn-outline-neutral" type="button">إلغاء</button>
+          <button id="reject-confirm-btn" class="btn btn-danger" type="button">تأكيد الرفض</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receipt Inspector Modal -->
+    <div id="receipt-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="receipt-modal-title" class="modal-title">فحص إيصال التحويل</h2>
+          <button id="receipt-close-btn" class="modal-close-btn" type="button">×</button>
+        </div>
+        <div id="receipt-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Generic Confirmation Modal -->
+    <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-card narrow">
+        <div class="modal-header">
+          <h2 id="confirm-modal-title" class="modal-title">تأكيد الإجراء</h2>
+          <button id="confirm-close-btn" class="modal-close-btn" type="button">×</button>
+        </div>
+        <p id="confirm-modal-message" style="margin: 0 0 18px; color: #374151"></p>
+        <div style="display: flex; gap: 10px; justify-content: flex-end">
+          <button id="confirm-cancel-btn" class="btn btn-outline-neutral" type="button">إلغاء</button>
+          <button id="confirm-ok-btn" class="btn btn-danger" type="button">تأكيد</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 80mm Thermal Receipt Print Container -->
+    <div id="printable-receipt-container"></div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/chef.js"></script>
+  </body>
+</html>

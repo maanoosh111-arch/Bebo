@@ -1,0 +1,6 @@
+{
+  "name": "سوبرماركت بيبو - Bebo Market",
+  "description": "متجر سوبرماركت بيبو الإلكتروني — كل احتياجك في مكان واحد مع توصيل سريع وتتبع فوري للطلبات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
